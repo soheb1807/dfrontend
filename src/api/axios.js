@@ -5,7 +5,10 @@ const API = axios.create({
 });
 
 API.interceptors.request.use((req) => {
-  const token = localStorage.getItem("token");
+  const saved = localStorage.getItem("dhumakul_user");
+  const user = saved ? JSON.parse(saved) : null;
+  const token = user?.token || localStorage.getItem("token");
+
   if (token) {
     req.headers.Authorization = `Bearer ${token}`;
   }
